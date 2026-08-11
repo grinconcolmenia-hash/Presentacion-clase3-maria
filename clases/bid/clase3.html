@@ -1,0 +1,1110 @@
+<!DOCTYPE html>
+<html lang="es"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Claude para el BID — Sesión 3 · Construye tu agente — COLMEN IA</title>
+<link rel="stylesheet" href="../../_plantilla/colors_and_type.css">
+<link rel="stylesheet" href="../../_plantilla/class-system.css">
+<script src="../../_plantilla/deck-stage.js"></script>
+<style>
+  :root { --green:#12f280; --dark-green:#09562c; --blue:#0f3bfe; --near-black:#151716; --white:#fff; --red:#c0392b; }
+
+  /* ── Portada ── */
+  #s1 .cover-text { position:absolute; right:110px; top:50%; transform:translateY(-50%); width:1080px; text-align:right; display:flex; flex-direction:column; align-items:flex-end; z-index:5; }
+  #s1 h1 { font-family:"Anta",sans-serif; font-size:118px; line-height:0.96; letter-spacing:0.02em; color:var(--white); text-wrap:balance; margin-top:24px; }
+  #s1 h1 span { color:var(--green); }
+  #s1 .cover-line { width:120px; height:5px; background:var(--green); margin:36px 0; border-radius:3px; }
+  #s1 .cover-tag { font-family:"Poppins",sans-serif; font-weight:300; font-size:30px; color:rgba(255,255,255,0.72); letter-spacing:0.03em; }
+  #s1 .scrim { position:absolute; inset:0; background:linear-gradient(90deg, rgba(8,16,12,0) 28%, rgba(8,16,12,0.55) 66%, rgba(8,16,12,0.82) 100%); z-index:2; }
+
+  /* ── Cronograma / plan de estudios ── */
+  .mod-card { position:relative; background:#fff; border:1.5px solid rgba(9,86,44,0.12); border-radius:20px; padding:34px 28px; box-shadow:0 8px 30px rgba(9,40,24,0.06); overflow:hidden; display:flex; flex-direction:column; }
+  .mod-card .mod-bar { position:absolute; top:0; left:0; right:0; height:5px; background:linear-gradient(135deg,#0f3bfe,#12f280); }
+  .mod-card .mod-num { font-family:"Anta",sans-serif; font-size:58px; color:var(--blue); line-height:1; }
+  .mod-card .mod-title { font-family:"Anta",sans-serif; font-size:27px; color:var(--near-black); margin-top:16px; line-height:1.15; letter-spacing:0.01em; }
+  .mod-card .mod-foot { font-family:"Poppins",sans-serif; font-weight:700; font-size:15px; letter-spacing:0.1em; text-transform:uppercase; color:var(--dark-green); margin-top:20px; padding-top:16px; border-top:1px solid rgba(9,86,44,0.12); }
+  .mod-card.active { background:linear-gradient(160deg,#0e3a22,#0a1c12); border-color:rgba(18,242,128,0.4); box-shadow:0 12px 40px rgba(18,242,128,0.18); }
+  .mod-card.active .mod-num { color:var(--green); }
+  .mod-card.active .mod-title { color:#fff; }
+  .mod-card.active .mod-foot { color:var(--green); border-top-color:rgba(18,242,128,0.25); }
+  .mod-card .badge-now { position:absolute; top:14px; right:16px; font-family:"Poppins",sans-serif; font-weight:700; font-size:13px; letter-spacing:0.14em; text-transform:uppercase; color:#06210f; background:var(--green); padding:5px 12px; border-radius:9999px; }
+  .mod-list { list-style:none; margin-top:16px; display:flex; flex-direction:column; gap:10px; flex:1; }
+  .mod-list li { display:flex; align-items:baseline; gap:10px; font-family:'Poppins',sans-serif; font-size:17.5px; color:rgba(21,23,22,0.62); line-height:1.25; }
+  .mod-list li .ln { font-family:'Anta',sans-serif; font-size:13px; color:var(--blue); min-width:22px; flex-shrink:0; }
+  .mod-list li.done { color:rgba(21,23,22,0.4); }
+  .mod-list li.done .ln { color:rgba(21,23,22,0.3); }
+  .mod-card.active .mod-list li { color:rgba(255,255,255,0.6); }
+  .mod-card.active .mod-list li .ln { color:var(--green); }
+  .mod-card.active .mod-list li.done { color:rgba(255,255,255,0.38); }
+  .mod-card.active .mod-list li.done .ln { color:rgba(18,242,128,0.4); }
+  .mod-card.active .mod-list li.now { color:var(--green); font-weight:700; }
+  .mod-list li.now .tag { font-family:'Poppins',sans-serif; font-weight:700; font-size:11px; letter-spacing:0.1em; text-transform:uppercase; color:#06210f; background:var(--green); padding:2px 9px; border-radius:9999px; align-self:center; }
+
+  /* ── Divisor ── */
+  .div-eyebrow { font-family:"Poppins",sans-serif; font-weight:600; font-size:28px; letter-spacing:0.18em; text-transform:uppercase; color:rgba(18,242,128,0.7); margin-bottom:32px; }
+  .div-h2 { font-family:"Anta",sans-serif; font-size:100px; color:#fff; line-height:1.0; letter-spacing:0.02em; }
+  .div-h2 span { color:var(--green); }
+  .div-tag { font-family:"Tilt Neon",sans-serif; font-size:44px; color:rgba(255,255,255,0.6); margin-top:28px; }
+
+  /* ── Mockups ── */
+  .mockup { background:#fff; border-radius:16px; box-shadow:0 18px 60px rgba(9,40,24,0.16); overflow:hidden; border:1.5px solid rgba(9,86,44,0.1); }
+  .mockup-bar { display:flex; align-items:center; gap:9px; padding:16px 20px; background:#f3f6f4; border-bottom:1.5px solid rgba(9,86,44,0.08); }
+  .mockup-bar i { width:13px; height:13px; border-radius:50%; display:block; }
+  .mockup-bar .r{background:#ff5f57}.mockup-bar .y{background:#febc2e}.mockup-bar .g{background:#28c840}
+  .mockup-bar span { margin-left:14px; font-family:"Poppins",sans-serif; font-size:18px; color:rgba(21,23,22,0.45); }
+  .mockup-body { padding:30px; }
+  .mockup.dark { border-color:rgba(18,242,128,0.18); }
+  .mockup.dark .mockup-bar { background:#0e1512; border-bottom-color:rgba(255,255,255,0.06); }
+  .mockup.dark .mockup-bar span { color:rgba(255,255,255,0.5); }
+
+  .code-ed { background:#0a120e; font-family:"Poppins",sans-serif; font-size:20px; line-height:1.7; padding:0; }
+  .code-row { display:flex; }
+  .code-row .ln { width:54px; flex-shrink:0; text-align:right; padding-right:18px; color:rgba(255,255,255,0.25); font-size:17px; user-select:none; }
+  .code-row .ct { color:rgba(255,255,255,0.82); white-space:pre-wrap; }
+  .code-fm { border-left:3px solid var(--green); background:rgba(18,242,128,0.06); }
+  .code-key { color:var(--green); }
+  .code-com { color:rgba(255,255,255,0.4); }
+
+  .term-line { font-family:"Poppins",sans-serif; font-size:21px; line-height:1.6; }
+  .term-line.cmd { color:var(--green); }
+  .term-line.out { color:rgba(255,255,255,0.58); }
+
+  /* ── Cuándo se carga ── */
+  .load-row { display:grid; grid-template-columns:320px 1fr 340px; align-items:center; gap:28px; background:#fff; border:1.5px solid rgba(9,86,44,0.12); border-radius:18px; padding:26px 34px; box-shadow:0 6px 24px rgba(9,40,24,0.05); margin-bottom:20px; }
+  .load-name { display:flex; align-items:center; gap:16px; font-family:"Anta",sans-serif; font-size:28px; color:var(--near-black); }
+  .load-track { height:16px; border-radius:9px; background:rgba(9,86,44,0.1); overflow:hidden; }
+  .load-fill { height:100%; border-radius:9px; background:linear-gradient(90deg,#0f9d5a,#12f280); }
+  .load-when { font-family:"Poppins",sans-serif; font-size:21px; color:rgba(21,23,22,0.66); line-height:1.35; }
+  .load-when b { color:var(--dark-green); }
+
+  /* ── Blueprint ── */
+  .bp-agent { background:linear-gradient(160deg,#0e3a22,#0a1c12); border:1.5px solid rgba(18,242,128,0.4); border-radius:24px; padding:38px 36px; box-shadow:0 18px 54px rgba(18,242,128,0.18); position:relative; overflow:hidden; display:flex; flex-direction:column; justify-content:center; }
+  .bp-agent .glow { position:absolute; top:-70px; left:-70px; width:280px; height:280px; background:radial-gradient(circle, rgba(18,242,128,0.3) 0%, transparent 70%); border-radius:50%; }
+
+  /* ── Cards genéricas ── */
+  .g-card { position:relative; overflow:hidden; background:#fff; border:1.5px solid rgba(9,86,44,0.12); border-radius:20px; padding:34px 34px; box-shadow:0 8px 30px rgba(9,40,24,0.07); display:flex; flex-direction:column; gap:12px; }
+  .g-card.hl { background:linear-gradient(160deg,#0e3a22,#0a1c12); border-color:rgba(18,242,128,0.4); box-shadow:0 12px 40px rgba(18,242,128,0.18); }
+  .g-card.hl .g-name { color:#fff; } .g-card.hl .g-desc { color:rgba(255,255,255,0.72); }
+  .g-head { display:flex; align-items:center; gap:16px; }
+  .g-num { font-family:"Anta",sans-serif; font-size:26px; color:var(--green); }
+  .g-name { font-family:"Anta",sans-serif; font-size:28px; color:var(--near-black); }
+  .g-desc { font-family:"Poppins",sans-serif; font-size:21px; color:rgba(21,23,22,0.64); line-height:1.45; }
+  .g-when { margin-top:auto; font-family:"Poppins",sans-serif; font-size:19px; color:var(--dark-green); background:rgba(18,242,128,0.1); border-radius:10px; padding:9px 15px; }
+  .g-card.hl .g-when { color:#06210f; background:var(--green); font-weight:600; }
+
+  .ej-tip { margin-top:24px; display:flex; align-items:center; gap:18px; background:linear-gradient(135deg,#0e1a14,#0a120e); border-radius:16px; padding:22px 34px; }
+  .ej-tip b { font-family:"Poppins",sans-serif; font-weight:800; font-size:16px; letter-spacing:0.12em; text-transform:uppercase; color:var(--green); flex-shrink:0; }
+  .ej-tip span { font-family:"Poppins",sans-serif; font-size:23px; color:rgba(255,255,255,0.9); line-height:1.4; }
+
+  /* ── Chip de paso (los 7 pasos) ── */
+  .step-chip { display:inline-flex; align-self:flex-start; align-items:center; gap:12px; font-family:'Poppins',sans-serif; font-weight:700; font-size:16px; letter-spacing:0.14em; text-transform:uppercase; color:#06210f; background:var(--green); border-radius:9999px; padding:9px 22px; box-shadow:0 6px 20px rgba(18,242,128,0.35); }
+  .step-chip .n { font-family:'Anta',sans-serif; font-size:18px; }
+
+  /* ── Bullets de lista ── */
+  .bl { display:flex; align-items:flex-start; gap:14px; }
+  .bl .ar { color:var(--dark-green); font-size:26px; line-height:1.25; }
+  .bl span.tx { font-family:'Poppins',sans-serif; font-size:23px; color:rgba(21,23,22,0.78); line-height:1.4; }
+</style>
+</head>
+<body>
+<deck-stage width="1920" height="1080">
+
+  <!-- ══ 01 · PORTADA ══ -->
+  <section data-label="01 Portada" id="s1">
+    <div class="bg" style="background-image:url('assets/bid-cover.png')"></div>
+    <div class="scrim"></div>
+    <div class="cover-text">
+      <div class="eyebrow-chip" style="align-self:flex-end"><span class="dot"></span>COLMEN IA · BID · SESIÓN 3 DE 10</div>
+      <h1>CONSTRUYE<br>TU <span>AGENTE</span></h1>
+      <div class="cover-line"></div>
+      <div class="cover-tag">De pedirle cosas a Claude, a tener un agente que arma tus presentaciones</div>
+    </div>
+  </section>
+
+  <!-- ══ 02 · PLAN DE ESTUDIOS ══ -->
+  <section data-label="02 Plan de estudios" id="s2">
+    <div class="bg" style="background-image:url('assets/27305c4d-0438-4220-8cac-38d08a9cf427.jpg')"></div>
+    <div style="position:absolute; inset:0; padding:96px 120px;">
+      <div class="label-tag dark">Programa 1:1 · 10 sesiones · 10 horas</div>
+      <div class="title-anta dark" style="font-size:66px;">Estamos en la <span style="color:var(--dark-green)">Sesión 3 · Agentes</span></div>
+      <div style="display:grid; grid-template-columns:repeat(4,1fr); gap:26px; margin-top:46px;">
+        <div class="mod-card active">
+          <span class="badge-now">Hoy</span>
+          <div class="mod-bar"></div><div class="mod-num">01</div>
+          <div class="mod-title">CLAUDE DESIGN</div>
+          <ul class="mod-list">
+            <li class="done"><span class="ln">01</span>Fundamentos de prompting &check;</li>
+            <li class="done"><span class="ln">02</span>Design System BID &check;</li>
+            <li class="now"><span class="ln">03</span>Agentes <span class="tag">Hoy</span></li>
+            <li><span class="ln">04</span>Generación de contenido AI</li>
+          </ul>
+          <div class="mod-foot">Sesiones 1–4 · 4 h</div>
+        </div>
+        <div class="mod-card">
+          <div class="mod-bar"></div><div class="mod-num">02</div>
+          <div class="mod-title">CLAUDE CODE</div>
+          <ul class="mod-list">
+            <li><span class="ln">05</span>Introducción a Claude Code</li>
+            <li><span class="ln">06</span>Newsletters reutilizables</li>
+            <li><span class="ln">07</span>Claude Code + Premiere</li>
+          </ul>
+          <div class="mod-foot">Sesiones 5–7 · 3 h</div>
+        </div>
+        <div class="mod-card">
+          <div class="mod-bar"></div><div class="mod-num">03</div>
+          <div class="mod-title">REPORTING</div>
+          <ul class="mod-list">
+            <li><span class="ln">08</span>Dashboard de adopción</li>
+            <li style="color:rgba(21,23,22,0.42);"><span class="ln" style="visibility:hidden;">·</span>Datos reales · flujo Design → Code</li>
+          </ul>
+          <div class="mod-foot">Sesión 8 · 1 h</div>
+        </div>
+        <div class="mod-card">
+          <div class="mod-bar"></div><div class="mod-num">04</div>
+          <div class="mod-title">PROYECTO INTEGRADOR</div>
+          <ul class="mod-list">
+            <li><span class="ln">09</span>Integrador · parte 1</li>
+            <li><span class="ln">10</span>Integrador · parte 2</li>
+            <li style="color:rgba(21,23,22,0.42);"><span class="ln" style="visibility:hidden;">·</span>Tu caso de mayor prioridad</li>
+          </ul>
+          <div class="mod-foot">Sesiones 9–10 · 2 h</div>
+        </div>
+      </div>
+      <div style="margin-top:38px; background:linear-gradient(135deg,#0e1a14,#0a120e); border-radius:16px; padding:26px 40px; display:flex; align-items:center; justify-content:space-between;">
+        <div style="font-family:'Poppins',sans-serif; color:#fff; font-size:27px;"><strong style="color:var(--green)">Hoy:</strong> qué es un agente, su anatomía — y diseñamos el <strong>Agente de Presentaciones BID</strong></div>
+        <div style="font-family:'Poppins',sans-serif; color:rgba(255,255,255,0.5); font-size:22px;">Claude Code ES un agente</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ 03 · QUÉ ES UN AGENTE ══ -->
+  <section data-label="03 Qué es un agente" id="sqa">
+    <div class="bg" style="background-image:url('assets/27305c4d-0438-4220-8cac-38d08a9cf427.jpg')"></div>
+    <div style="position:absolute; inset:0; display:grid; grid-template-columns:1fr 720px; gap:80px; padding:100px 120px; align-items:center;">
+      <div>
+        <div class="eyebrow-chip"><span class="dot"></span>Según Anthropic · Building Effective Agents</div>
+        <div class="title-anta dark" style="font-size:88px; margin-top:24px; line-height:1.02;">¿Qué es un <span style="color:var(--dark-green)">agente</span>?</div>
+        <div class="body-text dark" style="font-size:29px; margin-top:30px; line-height:1.6;">Los agentes son sistemas donde los LLMs <strong>dirigen dinámicamente sus propios procesos</strong> y el uso de herramientas, manteniendo el <strong>control sobre cómo</strong> logran las tareas. El agente decide por sí mismo <strong>qué pasos dar, qué herramienta usar y cuándo</strong> — en lugar de seguir un guion que le escribiste.</div>
+      </div>
+      <div class="qa-figure">
+        <img src="assets/bid-agent.png" alt="Agente">
+      </div>
+    </div>
+  </section>
+
+  <style>
+    #sqa .qa-figure { position:relative; height:820px; border-radius:28px; overflow:hidden;
+      border:2px solid rgba(18,242,128,0.5);
+      background:radial-gradient(ellipse at 50% 30%, #16271e, #060d0a 72%);
+      box-shadow:0 24px 72px rgba(9,40,24,0.28), 0 0 56px rgba(18,242,128,0.2), inset 0 0 70px rgba(0,0,0,0.4); }
+    #sqa .qa-figure img { width:100%; height:100%; object-fit:cover; object-position:center 44%; display:block; }
+    #sqa .qa-figure::before { content:""; position:absolute; top:16px; left:16px; width:30px; height:30px; border-top:3px solid rgba(18,242,128,0.85); border-left:3px solid rgba(18,242,128,0.85); }
+    #sqa .qa-figure::after { content:""; position:absolute; bottom:16px; right:16px; width:30px; height:30px; border-bottom:3px solid rgba(18,242,128,0.85); border-right:3px solid rgba(18,242,128,0.85); }
+  </style>
+
+  <!-- ══ 04 · WORKFLOW vs AGENTE ══ -->
+  <section data-label="04 Workflow vs Agente" id="s3">
+    <div class="bg" style="background-image:url('assets/27305c4d-0438-4220-8cac-38d08a9cf427.jpg')"></div>
+    <div style="position:absolute; inset:0; padding:56px 120px; display:flex; flex-direction:column; justify-content:center;">
+      <div class="eyebrow-chip"><span class="dot"></span>Según Anthropic · Building Effective Agents</div>
+      <div class="title-anta dark" style="font-size:64px; margin-top:20px;">Workflow <span style="font-family:'Poppins',sans-serif; color:var(--dark-green); font-weight:300;">&ne;</span> <span style="color:var(--dark-green)">Agente</span></div>
+      <div class="def-head-sub">Dos tipos de <b style="color:var(--dark-green)">sistemas agénticos</b> — y casi todos los confunden.</div>
+
+      <div class="def-grid">
+        <div class="def-card wf">
+          <div class="def-top"><span class="def-h">Workflow</span><span class="def-tag">RUTA PREDEFINIDA</span></div>
+          <div class="def-svg">
+            <svg viewBox="0 0 620 150" preserveAspectRatio="xMidYMid meet">
+              <line x1="45" y1="75" x2="575" y2="75" stroke="#c2ccd4" stroke-width="3"/>
+              <polyline points="106,68 114,75 106,82" fill="none" stroke="#9aa7b2" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+              <polyline points="239,68 247,75 239,82" fill="none" stroke="#9aa7b2" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+              <polyline points="372,68 380,75 372,82" fill="none" stroke="#9aa7b2" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+              <polyline points="505,68 513,75 505,82" fill="none" stroke="#9aa7b2" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+              <circle cx="45" cy="75" r="26" fill="#fff" stroke="#7c8b99" stroke-width="3"/>
+              <polygon points="38,64 38,86 61,75" fill="#7c8b99"/>
+              <rect x="149" y="47" width="56" height="56" rx="13" fill="#fff" stroke="#7c8b99" stroke-width="3"/>
+              <text x="177" y="76" text-anchor="middle" dominant-baseline="central" font-family="Anta" font-size="26" fill="#55636e">1</text>
+              <rect x="282" y="47" width="56" height="56" rx="13" fill="#fff" stroke="#7c8b99" stroke-width="3"/>
+              <text x="310" y="76" text-anchor="middle" dominant-baseline="central" font-family="Anta" font-size="26" fill="#55636e">2</text>
+              <rect x="415" y="47" width="56" height="56" rx="13" fill="#fff" stroke="#7c8b99" stroke-width="3"/>
+              <text x="443" y="76" text-anchor="middle" dominant-baseline="central" font-family="Anta" font-size="26" fill="#55636e">3</text>
+              <circle cx="575" cy="75" r="26" fill="#fff" stroke="#7c8b99" stroke-width="3"/>
+              <polyline points="564,75 572,84 587,66" fill="none" stroke="#7c8b99" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <div class="def-cap"><strong style="color:#475569;">Tú</strong> defines el camino. El modelo ejecuta pasos fijos, en orden.</div>
+        </div>
+
+        <div class="def-card ag">
+          <div class="def-top"><span class="def-h">Agente</span><span class="def-tag">DECIDE SU CAMINO</span></div>
+          <div class="def-svg">
+            <svg viewBox="0 0 620 260" preserveAspectRatio="xMidYMid meet">
+              <circle cx="200" cy="130" r="98" fill="#12f280" opacity="0.10"/>
+              <circle class="loopspin" cx="200" cy="130" r="90" fill="none" stroke="#12f280" stroke-width="4" stroke-dasharray="9 8" opacity="0.9"/>
+              <polygon points="194,44 214,38 208,58" fill="#12f280"/>
+              <circle cx="200" cy="130" r="58" fill="#0a1c12" stroke="#12f280" stroke-width="3"/>
+              <text x="200" y="130" text-anchor="middle" dominant-baseline="central" font-family="Anta" font-size="30" fill="#12f280">LLM</text>
+              <path d="M292 118 L 420 60" fill="none" stroke="#12f280" stroke-width="2" opacity="0.5"/>
+              <path d="M300 130 L 420 130" fill="none" stroke="#12f280" stroke-width="2" opacity="0.5"/>
+              <path d="M292 142 L 420 200" fill="none" stroke="#12f280" stroke-width="2" opacity="0.5"/>
+              <g>
+                <rect x="420" y="36" width="168" height="48" rx="12" fill="#fff"/>
+                <svg x="436" y="48" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#09562c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                <text x="472" y="60" dominant-baseline="central" font-family="Poppins" font-size="21" fill="#0a1c12">leer</text>
+              </g>
+              <g>
+                <rect x="420" y="106" width="168" height="48" rx="12" fill="#fff"/>
+                <svg x="436" y="118" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#09562c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+                <text x="472" y="130" dominant-baseline="central" font-family="Poppins" font-size="21" fill="#0a1c12">crear</text>
+              </g>
+              <g>
+                <rect x="420" y="176" width="168" height="48" rx="12" fill="#fff"/>
+                <svg x="436" y="188" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#09562c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15 15 0 0 1 0 20 15 15 0 0 1 0-20z"/></svg>
+                <text x="472" y="200" dominant-baseline="central" font-family="Poppins" font-size="21" fill="#0a1c12">verificar</text>
+              </g>
+            </svg>
+          </div>
+          <div class="def-cap"><strong style="color:#fff;">El modelo</strong> decide qué paso dar y qué herramienta usar — y repite hasta lograrlo.</div>
+        </div>
+      </div>
+
+      <div class="life">
+        <span class="life-pill">Instrucción</span>
+        <span class="life-arrow"><svg viewBox="0 0 24 24"><polyline points="9 6 15 12 9 18"/></svg></span>
+        <span class="life-pill">Planea</span>
+        <span class="life-arrow"><svg viewBox="0 0 24 24"><polyline points="9 6 15 12 9 18"/></svg></span>
+        <span class="life-pill loop"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15A9 9 0 1 1 18.36 5.64L23 10"/></svg>Actúa + verifica</span>
+        <span class="life-arrow"><svg viewBox="0 0 24 24"><polyline points="9 6 15 12 9 18"/></svg></span>
+        <span class="life-pill" style="color:#06210f; background:var(--green); border-color:var(--green);">Objetivo</span>
+      </div>
+    </div>
+  </section>
+
+  <style>
+    #s3 .def-head-sub { font-family:"Poppins",sans-serif; font-size:26px; color:rgba(21,23,22,0.55); margin-top:10px; }
+    #s3 .def-grid { display:grid; grid-template-columns:1fr 1fr; gap:32px; margin-top:28px; }
+    #s3 .def-card { position:relative; overflow:hidden; border-radius:24px; padding:32px 40px; display:flex; flex-direction:column; }
+    #s3 .def-card.wf { background:#fff; border:1.5px solid rgba(9,86,44,0.14); box-shadow:0 14px 44px rgba(9,40,24,0.08); }
+    #s3 .def-card.ag { background:linear-gradient(160deg,#0e3a22,#0a1c12); border:1.5px solid rgba(18,242,128,0.4); box-shadow:0 18px 54px rgba(18,242,128,0.2); }
+    #s3 .def-top { display:flex; align-items:baseline; gap:16px; }
+    #s3 .def-h { font-family:"Anta",sans-serif; font-size:40px; }
+    #s3 .wf .def-h { color:#5b6b78; }
+    #s3 .ag .def-h { color:#fff; }
+    #s3 .def-tag { font-family:"Poppins",sans-serif; font-weight:700; font-size:18px; letter-spacing:0.1em; }
+    #s3 .wf .def-tag { color:#a0acb6; }
+    #s3 .ag .def-tag { color:var(--green); }
+    #s3 .def-svg { height:220px; display:flex; align-items:center; justify-content:center; margin:14px 0; }
+    #s3 .def-svg svg { width:100%; height:100%; }
+    #s3 .def-cap { font-family:"Poppins",sans-serif; font-size:23px; line-height:1.4; }
+    #s3 .wf .def-cap { color:rgba(21,23,22,0.58); }
+    #s3 .ag .def-cap { color:rgba(255,255,255,0.75); }
+    #s3 .life { margin-top:26px; display:flex; align-items:center; justify-content:center; gap:16px; }
+    #s3 .life-pill { font-family:"Poppins",sans-serif; font-weight:600; font-size:24px; color:var(--dark-green); background:#fff; border:1.5px solid rgba(9,86,44,0.2); border-radius:9999px; padding:14px 30px; display:flex; align-items:center; gap:10px; box-shadow:0 6px 20px rgba(9,40,24,0.05); }
+    #s3 .life-pill.loop { background:var(--dark-green); color:#fff; border-color:var(--dark-green); }
+    #s3 .life-pill.loop svg { stroke:var(--green); }
+    #s3 .life-arrow svg { width:26px; height:26px; stroke:rgba(9,86,44,0.4); fill:none; stroke-width:2.5; stroke-linecap:round; stroke-linejoin:round; }
+    #s3 .loopspin { animation:dashflow 5s linear infinite; }
+  </style>
+
+  <!-- ══ 05 · ANATOMÍA · LOADOUT ══ -->
+  <section data-label="05 Anatomía del agente" id="s7">
+    <div class="bg" style="background-image:url('assets/bid-divisor.png')"></div>
+    <div class="s7-scrim"></div>
+
+    <div class="s7-frame">
+      <img src="assets/bid-agent.png" alt="Agente 3D">
+      <span class="s7-plate">Tu agente</span>
+    </div>
+    <svg class="s7-hud" viewBox="0 0 1920 1080">
+      <path class="link-g" d="M622 350 C 770 351, 860 353, 966 353"/>
+      <circle class="dot-g" cx="972" cy="353" r="8"/>
+      <path class="link-b" d="M622 648 C 770 625, 862 606, 966 603"/>
+      <circle class="dot-b" cx="972" cy="603" r="8"/>
+      <path class="link-c" d="M622 892 C 770 872, 862 856, 966 853"/>
+      <circle class="dot-c" cx="972" cy="853" r="8"/>
+    </svg>
+
+    <div class="s7-head">
+      <div class="eyebrow-chip"><span class="dot"></span>La anatomía · tu loadout</div>
+      <div class="s7-title">Equipa tu <span>agente</span></div>
+    </div>
+
+    <div class="s7-card" style="top:248px; --a:#12f280; --ag:rgba(18,242,128,0.30);">
+      <div class="hex"><svg viewBox="0 0 24 24" fill="none" stroke="#031409" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="2.5"/><path d="M12 3a4 4 0 0 0-4 4 4 4 0 0 0-2 7 4 4 0 0 0 4 5 4 4 0 0 0 8 0 4 4 0 0 0 4-5 4 4 0 0 0-2-7 4 4 0 0 0-4-4z"/></svg></div>
+      <div class="s7-body">
+        <div class="s7-slot">Cabeza · el cerebro</div>
+        <div class="s7-name">CLAUDE.md</div>
+        <div class="s7-desc">Las reglas y el contexto que tu agente <strong style="color:#eafff4;">SIEMPRE</strong> tiene presente.</div>
+      </div>
+      <div class="s7-rar">Núcleo</div>
+    </div>
+
+    <div class="s7-card" style="top:498px; --a:#4d86ff; --ag:rgba(77,134,255,0.30);">
+      <div class="hex"><svg viewBox="0 0 24 24" fill="none" stroke="#03102a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4 4 0 0 1-5.4 5.4L4 17v3h3l5.3-5.3a4 4 0 0 0 5.4-5.4l-2 2-2-2 2-2z"/></svg></div>
+      <div class="s7-body">
+        <div class="s7-slot" style="color:#7aa6ff;">Manos · equipables</div>
+        <div class="s7-name">Skills</div>
+        <div class="s7-desc">Las herramientas que <strong style="color:#dbe8ff;">elige y usa</strong> según la tarea.</div>
+        <div class="s7-inv">
+          <span class="s7-chip">pptx</span>
+          <span class="s7-chip">identidad-bid</span>
+          <span class="s7-chip ghost">+ equipa más</span>
+        </div>
+      </div>
+      <div class="s7-rar" style="color:#7aa6ff; border-color:#4d86ff;">Equipables</div>
+    </div>
+
+    <div class="s7-card" style="top:748px; --a:#10e6c4; --ag:rgba(16,230,196,0.28);">
+      <div class="hex"><svg viewBox="0 0 24 24" fill="none" stroke="#02201b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 16v-2.4C4 11.5 3 10.5 3 8c0-2.7 1.5-6 4.5-6C9.4 2 10 3.8 10 5.5c0 3.1-2 5.7-2 8.7V16a2 2 0 1 1-4 0Z"/><path d="M20 20v-2.4c0-2.1 1-3.1 1-5.6 0-2.7-1.5-6-4.5-6C14.6 6 14 7.8 14 9.5c0 3.1 2 5.7 2 8.7V20a2 2 0 1 0 4 0Z"/></svg></div>
+      <div class="s7-body">
+        <div class="s7-slot" style="color:#4fe9d1;">Pies · los zapatos</div>
+        <div class="s7-name">Conectores MCP</div>
+        <div class="s7-desc">Lo <strong style="color:#c9fff6;">llevan a tus sistemas</strong> — documentos, datos, plantillas.</div>
+      </div>
+      <div class="s7-rar" style="color:#4fe9d1; border-color:#10e6c4;">Accesos</div>
+    </div>
+  </section>
+
+  <style>
+    #s7 .s7-scrim { position:absolute; inset:0; z-index:1;
+      background:
+        radial-gradient(circle at 21% 32%, rgba(18,242,128,0.20), transparent 42%),
+        radial-gradient(circle at 80% 74%, rgba(77,134,255,0.18), transparent 46%),
+        linear-gradient(180deg, rgba(6,12,9,0.90), rgba(4,9,7,0.95)); }
+    #s7 .s7-frame { position:absolute; left:80px; top:218px; width:540px; height:788px; z-index:2; pointer-events:none;
+      border-radius:26px; overflow:hidden; border:2px solid rgba(18,242,128,0.55);
+      background:radial-gradient(ellipse at 50% 32%, #16271e, #060d0a 72%);
+      box-shadow:0 24px 72px rgba(0,0,0,0.6), 0 0 56px rgba(18,242,128,0.22), inset 0 0 70px rgba(0,0,0,0.5); }
+    #s7 .s7-frame img { width:100%; height:100%; object-fit:cover; object-position:center 46%; display:block; }
+    #s7 .s7-frame::before { content:""; position:absolute; top:16px; left:16px; width:32px; height:32px; border-top:3px solid var(--green); border-left:3px solid var(--green); opacity:0.9; }
+    #s7 .s7-frame::after { content:""; position:absolute; bottom:16px; right:16px; width:32px; height:32px; border-bottom:3px solid var(--green); border-right:3px solid var(--green); opacity:0.9; }
+    #s7 .s7-plate { position:absolute; left:50%; bottom:22px; transform:translateX(-50%); z-index:3;
+      font-family:"Poppins",sans-serif; font-weight:700; font-size:18px; letter-spacing:0.18em; text-transform:uppercase;
+      color:#06210f; background:var(--green); border-radius:9999px; padding:9px 26px; box-shadow:0 0 26px rgba(18,242,128,0.6); }
+    #s7 .s7-hud { position:absolute; inset:0; width:100%; height:100%; z-index:3; pointer-events:none; }
+    #s7 .dot-g { fill:#12f280; filter:drop-shadow(0 0 8px rgba(18,242,128,0.95)); }
+    #s7 .dot-b { fill:#4d86ff; filter:drop-shadow(0 0 8px rgba(77,134,255,0.95)); }
+    #s7 .dot-c { fill:#10e6c4; filter:drop-shadow(0 0 8px rgba(16,230,196,0.95)); }
+    #s7 .link-g { fill:none; stroke:#12f280; stroke-width:2.5; stroke-dasharray:9 7; opacity:0.9; filter:drop-shadow(0 0 4px rgba(18,242,128,0.5)); animation:dashflow 3.8s linear infinite; }
+    #s7 .link-b { fill:none; stroke:#4d86ff; stroke-width:2.5; stroke-dasharray:9 7; opacity:0.9; filter:drop-shadow(0 0 4px rgba(77,134,255,0.5)); animation:dashflow 4.2s linear infinite; }
+    #s7 .link-c { fill:none; stroke:#10e6c4; stroke-width:2.5; stroke-dasharray:9 7; opacity:0.9; filter:drop-shadow(0 0 4px rgba(16,230,196,0.5)); animation:dashflow 4.6s linear infinite; }
+
+    #s7 .s7-head { position:absolute; left:120px; top:66px; z-index:5; }
+    #s7 .s7-title { font-family:"Anta",sans-serif; font-size:66px; color:#fff; letter-spacing:0.02em; margin-top:20px; line-height:1; }
+    #s7 .s7-title span { color:var(--green); }
+
+    #s7 .s7-card { position:absolute; left:980px; width:800px; height:210px; border-radius:22px; padding:26px 34px;
+      display:flex; align-items:center; gap:30px;
+      background:linear-gradient(145deg, rgba(15,28,21,0.94), rgba(8,15,11,0.94));
+      border:1.5px solid var(--a); z-index:4;
+      box-shadow:0 20px 56px rgba(0,0,0,0.55), 0 0 36px var(--ag), inset 0 1px 0 rgba(255,255,255,0.06);
+      backdrop-filter:blur(6px); -webkit-backdrop-filter:blur(6px); }
+    #s7 .s7-card::before { content:""; position:absolute; top:14px; left:14px; width:22px; height:22px; border-top:2px solid var(--a); border-left:2px solid var(--a); opacity:0.75; }
+    #s7 .s7-card::after  { content:""; position:absolute; bottom:14px; right:14px; width:22px; height:22px; border-bottom:2px solid var(--a); border-right:2px solid var(--a); opacity:0.75; }
+    #s7 .hex { width:112px; height:112px; flex-shrink:0; display:flex; align-items:center; justify-content:center;
+      clip-path:polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%);
+      background:linear-gradient(150deg, var(--a), rgba(0,0,0,0.25)); box-shadow:0 0 26px var(--ag); }
+    #s7 .hex svg { width:52px; height:52px; }
+    #s7 .s7-body { display:flex; flex-direction:column; }
+    #s7 .s7-slot { font-family:"Poppins",sans-serif; font-weight:700; font-size:17px; letter-spacing:0.16em; text-transform:uppercase; color:var(--green); }
+    #s7 .s7-name { font-family:"Anta",sans-serif; font-size:40px; color:#fff; line-height:1; margin:6px 0 9px; }
+    #s7 .s7-desc { font-family:"Poppins",sans-serif; font-size:22px; color:rgba(255,255,255,0.66); line-height:1.4; max-width:470px; }
+    #s7 .s7-inv { display:flex; gap:10px; margin-top:14px; }
+    #s7 .s7-chip { font-family:"Poppins",sans-serif; font-size:18px; color:#dbe8ff; background:rgba(77,134,255,0.16); border:1.5px solid rgba(77,134,255,0.45); border-radius:9px; padding:7px 15px; }
+    #s7 .s7-chip.ghost { color:rgba(219,232,255,0.6); background:transparent; border-style:dashed; }
+    #s7 .s7-rar { margin-left:auto; align-self:flex-start; font-family:"Poppins",sans-serif; font-weight:700; font-size:15px; letter-spacing:0.12em; text-transform:uppercase; color:var(--a); background:rgba(255,255,255,0.04); border:1.5px solid var(--a); border-radius:20px; padding:7px 16px; }
+  </style>
+
+  <!-- ══ 06 · CUÁNDO SE CARGA CADA COSA ══ -->
+  <section data-label="06 Cuándo se carga cada cosa" id="s8">
+    <div class="bg" style="background-image:url('assets/27305c4d-0438-4220-8cac-38d08a9cf427.jpg')"></div>
+    <div style="position:absolute; inset:0; padding:80px 120px; display:flex; flex-direction:column; justify-content:center;">
+      <div class="label-tag dark">"¿Y por qué no meto todo en el CLAUDE.md?"</div>
+      <div class="title-anta dark" style="font-size:58px; margin-bottom:38px;">Cada pieza se carga en <span style="color:var(--dark-green)">momentos distintos</span></div>
+
+      <div class="load-row">
+        <div class="load-name"><div class="icon-box" style="width:46px;height:46px;border-radius:12px;"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg></div>CLAUDE.md</div>
+        <div class="load-track"><div class="load-fill" style="width:100%;"></div></div>
+        <div class="load-when"><b>Siempre</b>, al inicio de cada sesión.</div>
+      </div>
+      <div class="load-row">
+        <div class="load-name"><div class="icon-box" style="width:46px;height:46px;border-radius:12px;"><svg viewBox="0 0 24 24"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></div>Skills</div>
+        <div class="load-track"><div class="load-fill" style="width:42%;"></div></div>
+        <div class="load-when"><b>Solo cuando son relevantes</b> — por eso pueden ser largas sin costo.</div>
+      </div>
+      <div class="load-row">
+        <div class="load-name"><div class="icon-box" style="width:46px;height:46px;border-radius:12px;"><svg viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></div>Conectores MCP</div>
+        <div class="load-track"><div class="load-fill" style="width:28%;"></div></div>
+        <div class="load-when"><b>Cuando la tarea lo pide.</b></div>
+      </div>
+      <div class="ej-tip"><b>Por eso</b><span>Cada línea del CLAUDE.md se paga en <strong>cada</strong> sesión; las skills se pagan solo cuando se usan. Un CLAUDE.md gordo diluye lo que sí importa.</span></div>
+    </div>
+  </section>
+
+  <!-- ══ 07 · MONOLÍTICO ══ -->
+  <section data-label="07 Agente monolítico" id="ta1">
+    <div class="bg" style="background-image:url('assets/27305c4d-0438-4220-8cac-38d08a9cf427.jpg')"></div>
+    <div class="arch-wrap">
+      <div class="arch-left">
+        <div class="eyebrow-chip"><span class="dot"></span>La arquitectura de hoy</div>
+        <div class="arch-title">Agente autónomo <span>monolítico</span></div>
+        <div class="arch-desc">Un único LLM dirige de forma dinámica su propio razonamiento y el uso de herramientas. Actúa en un <strong style="color:var(--dark-green)">bucle cerrado</strong> de percepción → razonamiento → acción, sin seguir una secuencia rígida cableada.</div>
+        <div class="arch-tag">Ideal para: tareas de principio a fin en una sesión</div>
+      </div>
+      <div class="arch-panel">
+        <svg viewBox="0 0 900 690">
+          <defs>
+          <radialGradient id="orbG" cx="38%" cy="30%" r="82%"><stop offset="0%" stop-color="#1c6642"/><stop offset="55%" stop-color="#0b2016"/><stop offset="100%" stop-color="#05100a"/></radialGradient>
+          <radialGradient id="orbB" cx="38%" cy="30%" r="82%"><stop offset="0%" stop-color="#274a97"/><stop offset="55%" stop-color="#0b1830"/><stop offset="100%" stop-color="#060c18"/></radialGradient>
+          <radialGradient id="orbC" cx="38%" cy="30%" r="82%"><stop offset="0%" stop-color="#0f6f5e"/><stop offset="55%" stop-color="#072019"/><stop offset="100%" stop-color="#04120e"/></radialGradient>
+          <radialGradient id="auraG" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#12f280" stop-opacity="0.32"/><stop offset="70%" stop-color="#12f280" stop-opacity="0.05"/><stop offset="100%" stop-color="#12f280" stop-opacity="0"/></radialGradient></defs>
+          <circle class="aura" cx="450" cy="345" r="230" fill="url(#auraG)"/>
+          <circle class="flow" cx="450" cy="345" r="168" stroke-dasharray="11 10" opacity="0.5"/>
+          <polygon points="606,300 626,322 598,330" fill="#12f280" opacity="0.75"/>
+          <line class="flow" x1="450" y1="345" x2="450" y2="150" opacity="0.55"/>
+          <line class="flow" x1="450" y1="345" x2="700" y2="345" opacity="0.55"/>
+          <line class="flow" x1="450" y1="345" x2="450" y2="540" opacity="0.55"/>
+          <line class="flow" x1="450" y1="345" x2="200" y2="345" opacity="0.55"/>
+          <g><circle class="nb" cx="450" cy="132" r="44"/><svg x="428" y="110" width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#4d86ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5"/><path d="M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg></g>
+          <g><circle class="nb" cx="720" cy="345" r="44"/><svg x="698" y="323" width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#4d86ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg></g>
+          <g><circle class="nb" cx="450" cy="558" r="44"/><svg x="428" y="536" width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#4d86ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 2v6M15 2v6M6 8h12v3a6 6 0 0 1-12 0z"/><path d="M12 17v5"/></svg></g>
+          <g><circle class="nb" cx="180" cy="345" r="44"/><svg x="158" y="323" width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#4d86ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15 15 0 0 1 0 20 15 15 0 0 1 0-20z"/></svg></g>
+          <circle class="core" cx="450" cy="345" r="72"/>
+          <svg x="420" y="312" width="60" height="60" viewBox="0 0 24 24" fill="none" stroke="#12f280" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="2.5"/><path d="M12 3a4 4 0 0 0-4 4 4 4 0 0 0-2 7 4 4 0 0 0 4 5 4 4 0 0 0 8 0 4 4 0 0 0 4-5 4 4 0 0 0-2-7 4 4 0 0 0-4-4z"/></svg>
+          <text class="txs" x="450" y="640" font-size="24">percepción → razonamiento → acción</text>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <style>
+    .arch-wrap { position:absolute; inset:0; display:grid; grid-template-columns:590px 1fr; gap:54px; padding:80px 100px; align-items:center; z-index:2; }
+    .arch-left { display:flex; flex-direction:column; align-items:flex-start; }
+    .arch-title { font-family:"Anta",sans-serif; font-size:50px; color:var(--near-black); line-height:1.06; margin-top:20px; }
+    .arch-title span { color:var(--dark-green); }
+    .arch-desc { font-family:"Poppins",sans-serif; font-size:25px; line-height:1.55; color:rgba(21,23,22,0.72); margin-top:22px; }
+    .arch-tag { align-self:flex-start; margin-top:28px; font-family:"Poppins",sans-serif; font-weight:600; font-size:20px; color:var(--dark-green); background:rgba(18,242,128,0.1); border:1.5px solid rgba(18,242,128,0.3); border-radius:9999px; padding:11px 24px; }
+    .arch-panel { position:relative; height:812px; border-radius:26px; overflow:hidden;
+      background:
+        radial-gradient(circle at 24px 24px, rgba(18,242,128,0.05) 1.3px, transparent 1.7px) 0 0 / 34px 34px,
+        radial-gradient(130% 105% at 50% -14%, rgba(18,242,128,0.15), transparent 62%),
+        radial-gradient(130% 105% at 50% 114%, rgba(15,59,254,0.11), transparent 62%),
+        linear-gradient(160deg, #0e1c16, #060d0a 76%);
+      border:1.5px solid rgba(18,242,128,0.34);
+      box-shadow:0 26px 76px rgba(9,40,24,0.34), 0 0 56px rgba(18,242,128,0.15), inset 0 1px 0 rgba(255,255,255,0.06), inset 0 0 130px rgba(0,0,0,0.5); }
+    .arch-panel::before { content:""; position:absolute; top:16px; left:16px; width:32px; height:32px; border-top:3px solid rgba(18,242,128,0.85); border-left:3px solid rgba(18,242,128,0.85); z-index:3; }
+    .arch-panel::after { content:""; position:absolute; bottom:16px; right:16px; width:32px; height:32px; border-bottom:3px solid rgba(18,242,128,0.85); border-right:3px solid rgba(18,242,128,0.85); z-index:3; }
+    .arch-panel > svg { position:absolute; inset:0; width:100%; height:100%; }
+    .arch-panel .aura { filter:blur(7px); }
+    .arch-panel .core { fill:url(#orbG); stroke:#12f280; stroke-width:3.5; filter:drop-shadow(0 0 5px rgba(18,242,128,0.95)) drop-shadow(0 0 22px rgba(18,242,128,0.45)); }
+    .arch-panel .ng { fill:url(#orbG); stroke:#12f280; stroke-width:3; filter:drop-shadow(0 0 5px rgba(18,242,128,0.85)) drop-shadow(0 0 16px rgba(18,242,128,0.4)); }
+    .arch-panel .nb { fill:url(#orbB); stroke:#4d86ff; stroke-width:3; filter:drop-shadow(0 0 5px rgba(77,134,255,0.85)) drop-shadow(0 0 16px rgba(77,134,255,0.4)); }
+    .arch-panel .nc { fill:url(#orbC); stroke:#10e6c4; stroke-width:3; filter:drop-shadow(0 0 5px rgba(16,230,196,0.85)) drop-shadow(0 0 16px rgba(16,230,196,0.4)); }
+    .arch-panel .board { fill:rgba(18,242,128,0.06); stroke:#12f280; stroke-width:2; filter:drop-shadow(0 0 14px rgba(18,242,128,0.4)); }
+    .arch-panel .flow { fill:none; stroke:#12f280; stroke-width:3; opacity:0.92; stroke-linecap:round; stroke-dasharray:12 9; filter:drop-shadow(0 0 5px rgba(18,242,128,0.55)); animation:dashflow 3.6s linear infinite; }
+    .arch-panel .flowb { fill:none; stroke:#4d86ff; stroke-width:3; stroke-dasharray:9 7; opacity:0.9; stroke-linecap:round; filter:drop-shadow(0 0 5px rgba(77,134,255,0.5)); animation:dashflow 4.2s linear infinite; }
+    .arch-panel .aura { animation:auraPulse 5s ease-in-out infinite; }
+    @keyframes dashflow { to { stroke-dashoffset:-336; } }
+    @keyframes auraPulse { 0%,100% { opacity:0.72; } 50% { opacity:1; } }
+    .arch-panel .tx { font-family:"Anta",sans-serif; fill:#fff; text-anchor:middle; letter-spacing:0.02em; }
+    .arch-panel .txs { font-family:"Poppins",sans-serif; fill:rgba(255,255,255,0.62); text-anchor:middle; letter-spacing:0.03em; }
+  </style>
+
+  <!-- ══ 08 · PASO 1 · SELECCIONAMOS EL TIPO ══ -->
+  <section data-label="08 Paso 1 — Seleccionamos el tipo" id="p1">
+    <div class="bg" style="background-image:url('assets/27305c4d-0438-4220-8cac-38d08a9cf427.jpg')"></div>
+    <div style="position:absolute; inset:0; padding:70px 110px; display:flex; flex-direction:column; justify-content:center;">
+      <div class="step-chip"><span class="n">01</span>Seleccionamos el tipo de agente</div>
+      <div class="title-anta dark" style="font-size:60px; margin-top:22px;">El nuestro es <span style="color:var(--dark-green)">monolítico</span> — y por tres razones</div>
+
+      <div class="pick">
+        <span class="pick-badge">Elegido</span>
+        <div class="pick-ico">
+          <svg viewBox="0 0 120 120">
+            <circle cx="60" cy="60" r="46" fill="none" stroke="#12f280" stroke-width="3" stroke-dasharray="8 7" opacity="0.85"/>
+            <circle cx="60" cy="60" r="24" fill="#0a1c12" stroke="#12f280" stroke-width="3"/>
+            <circle cx="60" cy="14" r="5" fill="#12f280"/>
+          </svg>
+        </div>
+        <div>
+          <div class="pick-name">Un agente monolítico</div>
+          <div class="pick-desc">Un solo LLM, con sus reglas, sus skills y sus conectores. Recibe la instrucción, decide sus pasos y no suelta la tarea hasta terminarla.</div>
+        </div>
+        <div class="pick-eq">
+          <span>CLAUDE.md</span><b>+</b><span>Skills</span><b>+</b><span>Conectores</span>
+        </div>
+      </div>
+
+      <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:24px; margin-top:30px;">
+        <div class="g-card" style="gap:10px; padding:30px 32px;">
+          <div class="g-head"><span class="g-num">01</span><span class="g-name" style="font-size:26px;">Una tarea, de punta a punta</span></div>
+          <div class="g-desc" style="font-size:21px;">"De estos documentos, sale esta presentación." Empieza y termina en una sola sesión — no hay nada que repartir.</div>
+        </div>
+        <div class="g-card" style="gap:10px; padding:30px 32px;">
+          <div class="g-head"><span class="g-num">02</span><span class="g-name" style="font-size:26px;">Un solo responsable</span></div>
+          <div class="g-desc" style="font-size:21px;">Cuando algo sale mal sabes exactamente dónde tocar: una regla, una skill o un conector.</div>
+        </div>
+        <div class="g-card hl" style="gap:10px; padding:30px 32px;">
+          <div class="g-head"><span class="g-num" style="color:var(--green);">03</span><span class="g-name" style="font-size:26px; color:#fff;">La regla de oro</span></div>
+          <div class="g-desc" style="font-size:21px; color:rgba(255,255,255,0.78);">Empieza con <strong style="color:var(--green);">uno</strong>. Súbelo de arquitectura solo cuando se te quede corto — no antes.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <style>
+    #p1 .pick { position:relative; margin-top:36px; display:grid; grid-template-columns:150px 1fr 300px; align-items:center; gap:34px;
+      background:linear-gradient(160deg,#0e3a22,#0a1c12); border:1.5px solid rgba(18,242,128,0.45); border-radius:24px; padding:34px 44px;
+      box-shadow:0 18px 54px rgba(18,242,128,0.2); }
+    #p1 .pick-badge { position:absolute; top:-14px; left:44px; font-family:'Poppins',sans-serif; font-weight:700; font-size:14px; letter-spacing:0.16em; text-transform:uppercase; color:#06210f; background:var(--green); border-radius:9999px; padding:6px 20px; box-shadow:0 6px 20px rgba(18,242,128,0.5); }
+    #p1 .pick-ico { width:150px; height:150px; }
+    #p1 .pick-ico svg { width:100%; height:100%; animation:pickspin 14s linear infinite; transform-origin:50% 50%; }
+    @keyframes pickspin { to { transform:rotate(360deg); } }
+    #p1 .pick-name { font-family:'Anta',sans-serif; font-size:42px; color:#fff; line-height:1.05; }
+    #p1 .pick-desc { font-family:'Poppins',sans-serif; font-size:23px; color:rgba(255,255,255,0.7); line-height:1.45; margin-top:12px; max-width:820px; }
+    #p1 .pick-eq { display:flex; flex-direction:column; align-items:center; gap:6px; border-left:1.5px solid rgba(18,242,128,0.25); padding-left:34px; }
+    #p1 .pick-eq span { font-family:'Poppins',sans-serif; font-weight:600; font-size:20px; color:var(--green); }
+    #p1 .pick-eq b { font-family:'Anta',sans-serif; font-size:17px; color:rgba(255,255,255,0.35); }
+  </style>
+
+  <!-- ══ 09 · DIVISOR — EL AGENTE DE HOY ══ -->
+  <section data-label="09 Divisor — El agente de hoy" id="d2">
+    <div class="bg" style="background-image:url('assets/bid-divisor.png')"></div>
+    <div class="content" style="padding:100px 180px;">
+      <div class="div-eyebrow">Manos a la obra</div>
+      <h2 class="div-h2">EL AGENTE DE<br><span>PRESENTACIONES</span></h2>
+      <div class="div-tag">Contenido crudo → un PowerPoint con la identidad del BID</div>
+    </div>
+  </section>
+
+  <!-- ══ 10 · PASO 2 · LO DEFINIMOS CONVERSANDO ══ -->
+  <section data-label="10 Paso 2 — Lo definimos conversando" id="p2">
+    <div class="bg" style="background-image:url('assets/27305c4d-0438-4220-8cac-38d08a9cf427.jpg')"></div>
+    <div style="position:absolute; inset:0; display:grid; grid-template-columns:1fr 940px; gap:60px; padding:76px 100px 76px 120px; align-items:center;">
+      <div>
+        <div class="step-chip"><span class="n">02</span>Lo definimos conversando</div>
+        <div class="title-anta dark" style="font-size:58px; line-height:1.05; margin-top:20px;">Antes de escribir nada, <span style="color:var(--dark-green)">hablamos</span></div>
+        <div class="body-text dark" style="font-size:26px; margin-top:18px;">Un agente mal definido se construye rápido y se bota rápido. Estas cinco preguntas las respondemos <strong>entre los dos, en vivo</strong> — y de ahí sale todo lo demás.</div>
+        <div style="margin-top:26px; display:flex; flex-direction:column; gap:14px;">
+          <div class="q-row"><span class="q-n">1</span><span class="q-t"><b>¿Qué tarea repetitiva</b> te quita más tiempo hoy?</span></div>
+          <div class="q-row"><span class="q-n">2</span><span class="q-t"><b>¿Qué recibe</b> el agente? (documentos, notas, cifras)</span></div>
+          <div class="q-row"><span class="q-n">3</span><span class="q-t"><b>¿Qué entrega</b> exactamente? (un archivo .pptx listo)</span></div>
+          <div class="q-row"><span class="q-n">4</span><span class="q-t"><b>¿Qué nunca puede hacer?</b> (la regla innegociable)</span></div>
+          <div class="q-row"><span class="q-n">5</span><span class="q-t"><b>¿Cómo sabemos que quedó bien?</b> (criterio verificable)</span></div>
+        </div>
+      </div>
+      <div class="mockup">
+        <div class="mockup-bar"><i class="r"></i><i class="y"></i><i class="g"></i><span>Definiendo el agente — sesión en vivo</span></div>
+        <div class="mockup-body" style="background:#0c1410; padding:28px 30px; display:flex; flex-direction:column; gap:16px;">
+          <div class="chat me">«María, ¿qué presentación armas una y otra vez?»</div>
+          <div class="chat you">«El avance de proyecto: contexto, hallazgos, recomendaciones y próximos pasos. Cambia el proyecto, no la estructura.»</div>
+          <div class="chat me">«¿Y de dónde sacas el contenido?»</div>
+          <div class="chat you">«De los informes y las notas del equipo. Las cifras salen de los reportes — nunca de memoria.»</div>
+          <div class="out-box">
+            <div class="out-h">Entonces el agente queda así</div>
+            <div class="out-row"><span>Recibe</span><b>Documentos e informes del proyecto</b></div>
+            <div class="out-row"><span>Entrega</span><b>Un .pptx con estructura e identidad BID</b></div>
+            <div class="out-row"><span>Nunca</span><b>Escribe una cifra sin fuente</b></div>
+            <div class="out-row"><span>Listo si</span><b>Abre en PowerPoint y toda cifra es rastreable</b></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <style>
+    #p2 .q-row { display:flex; align-items:center; gap:16px; }
+    #p2 .q-n { width:38px; height:38px; flex-shrink:0; border-radius:50%; background:rgba(15,59,254,0.1); border:1.5px solid var(--blue); color:var(--blue); font-family:'Anta',sans-serif; font-size:18px; display:flex; align-items:center; justify-content:center; }
+    #p2 .q-t { font-family:'Poppins',sans-serif; font-size:23px; color:rgba(21,23,22,0.78); line-height:1.35; }
+    #p2 .q-t b { color:var(--near-black); font-weight:700; }
+    #p2 .chat { font-family:'Poppins',sans-serif; font-size:19px; line-height:1.45; border-radius:14px; padding:14px 18px; max-width:88%; }
+    #p2 .chat.me { align-self:flex-start; color:rgba(255,255,255,0.9); background:#0c1712; border:1px solid rgba(18,242,128,0.25); border-radius:14px 14px 14px 4px; }
+    #p2 .chat.you { align-self:flex-end; color:rgba(255,255,255,0.92); background:rgba(15,59,254,0.22); border:1px solid rgba(126,151,255,0.45); border-radius:14px 14px 4px 14px; }
+    #p2 .out-box { margin-top:6px; background:#0a120e; border:1.5px solid rgba(18,242,128,0.35); border-radius:16px; padding:20px 24px; }
+    #p2 .out-h { font-family:'Poppins',sans-serif; font-weight:700; font-size:13px; letter-spacing:0.16em; text-transform:uppercase; color:var(--green); margin-bottom:14px; }
+    #p2 .out-row { display:grid; grid-template-columns:120px 1fr; gap:16px; align-items:baseline; padding:9px 0; border-bottom:1px solid rgba(255,255,255,0.07); }
+    #p2 .out-row:last-child { border-bottom:none; }
+    #p2 .out-row span { font-family:'Poppins',sans-serif; font-size:16px; letter-spacing:0.08em; text-transform:uppercase; color:rgba(255,255,255,0.4); }
+    #p2 .out-row b { font-family:'Poppins',sans-serif; font-weight:600; font-size:20px; color:#fff; }
+  </style>
+
+  <!-- ══ 11 · PASO 3 · QUÉ ES UNA SKILL ══ -->
+  <section data-label="11 Paso 3 — Qué es una Skill" id="p3">
+    <div class="bg" style="background-image:url('assets/27305c4d-0438-4220-8cac-38d08a9cf427.jpg')"></div>
+    <div style="position:absolute; inset:0; display:grid; grid-template-columns:1fr 980px; gap:64px; padding:80px 100px 80px 120px; align-items:center;">
+      <div>
+        <div class="step-chip"><span class="n">03</span>El concepto de Skill</div>
+        <div class="title-anta dark" style="font-size:60px; line-height:1.05; margin-top:20px;">¿Qué es una <span style="color:var(--dark-green)">Skill</span>?</div>
+        <div class="body-text dark" style="font-size:27px; margin-top:18px;">Un <strong>playbook</strong> que Claude activa solo cuando la tarea lo pide. Es "cómo se hace esto aquí", escrito una vez.</div>
+        <div style="font-family:'Poppins',sans-serif; font-weight:700; font-size:20px; letter-spacing:0.1em; text-transform:uppercase; color:var(--dark-green); margin-top:28px; margin-bottom:14px;">Qué debe contener</div>
+        <div style="display:flex; flex-direction:column; gap:13px;">
+          <div class="bl"><span class="ar">›</span><span class="tx">Carpeta <strong>.claude/skills/nombre/</strong> con un <strong>SKILL.md</strong></span></div>
+          <div class="bl"><span class="ar">›</span><span class="tx"><strong>Frontmatter:</strong> name + description</span></div>
+          <div class="bl"><span class="ar">›</span><span class="tx">La <strong>description</strong> es el <strong>gatillo</strong>: las frases que la activan</span></div>
+          <div class="bl"><span class="ar">›</span><span class="tx">El <strong>cuerpo</strong>: el procedimiento en pasos numerados, no un ensayo</span></div>
+        </div>
+      </div>
+      <div class="mockup dark">
+        <div class="mockup-bar"><i class="r"></i><i class="y"></i><i class="g"></i><span>.claude/skills/estructura-deck/SKILL.md</span></div>
+        <div class="mockup-body code-ed" style="padding:24px 10px;">
+          <div class="code-row code-fm"><span class="ln">1</span><span class="ct code-com">---</span></div>
+          <div class="code-row code-fm"><span class="ln">2</span><span class="ct"><span class="code-key">name:</span> estructura-deck</span></div>
+          <div class="code-row code-fm"><span class="ln">3</span><span class="ct"><span class="code-key">description:</span> Úsala siempre que pida</span></div>
+          <div class="code-row code-fm"><span class="ln">4</span><span class="ct">  armar una presentación de avance de proyecto.</span></div>
+          <div class="code-row code-fm"><span class="ln">5</span><span class="ct code-com">---</span></div>
+          <div class="code-row"><span class="ln">6</span><span class="ct"> </span></div>
+          <div class="code-row"><span class="ln">7</span><span class="ct code-com"># Estructura de un deck de avance</span></div>
+          <div class="code-row"><span class="ln">8</span><span class="ct">1. Portada: proyecto, fecha, responsable</span></div>
+          <div class="code-row"><span class="ln">9</span><span class="ct">2. Contexto: qué se buscaba</span></div>
+          <div class="code-row"><span class="ln">10</span><span class="ct">3. Hallazgos: uno por slide, <span class="code-key">con fuente</span></span></div>
+          <div class="code-row"><span class="ln">11</span><span class="ct">4. Recomendaciones y próximos pasos</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ 12 · PASO 4 · LA SKILL OFICIAL DE POWERPOINT ══ -->
+  <section data-label="12 Paso 4 — La skill oficial pptx" id="p4">
+    <div class="bg" style="background-image:url('assets/27305c4d-0438-4220-8cac-38d08a9cf427.jpg')"></div>
+    <div style="position:absolute; inset:0; display:grid; grid-template-columns:1fr 960px; gap:56px; padding:70px 100px 70px 120px; align-items:center;">
+      <div>
+        <div class="step-chip"><span class="n">04</span>La skill oficial de Anthropic</div>
+        <div class="title-anta dark" style="font-size:52px; line-height:1.06; margin-top:20px;">No escribimos el motor de PowerPoint: <span style="color:var(--dark-green)">lo instalamos</span></div>
+        <div class="body-text dark" style="font-size:26px; margin-top:18px;">Anthropic publica sus propias skills de documentos. La de <strong>pptx</strong> es la misma que usa Claude para producir archivos de Office — nosotros solo la equipamos.</div>
+        <div class="pill-row" style="margin-top:22px;">
+          <div class="pill">anthropics/skills</div>
+          <div class="pill blue">document-skills</div>
+        </div>
+        <div style="margin-top:24px; display:flex; flex-direction:column; gap:12px;">
+          <div class="bl"><span class="ar">›</span><span class="tx"><strong>Crear</strong> decks desde cero (scripts pptxgenjs: layouts, texto, gráficos, imágenes)</span></div>
+          <div class="bl"><span class="ar">›</span><span class="tx"><strong>Editar</strong> una plantilla <strong>.potx</strong> existente y validar que no la rompió</span></div>
+          <div class="bl"><span class="ar">›</span><span class="tx"><strong>Leer</strong> un .pptx: extraer su texto y sacar miniaturas para revisarlo</span></div>
+        </div>
+      </div>
+      <div style="display:flex; flex-direction:column; gap:26px;">
+        <div class="mockup dark">
+          <div class="mockup-bar"><i class="r"></i><i class="y"></i><i class="g"></i><span>Claude Code — instalar la skill</span></div>
+          <div class="mockup-body" style="background:#0a120e; padding:28px 30px;">
+            <div class="term-line cmd">› /plugin marketplace add anthropics/skills</div>
+            <div class="term-line out" style="margin-top:6px;">● marketplace <span style="color:#fff;">anthropic-agent-skills</span> agregado</div>
+            <div class="term-line cmd" style="margin-top:18px;">› /plugin install document-skills@anthropic-agent-skills</div>
+            <div class="term-line out" style="margin-top:6px;">● instalado — 4 skills disponibles</div>
+            <div style="display:flex; gap:12px; margin-top:16px; flex-wrap:wrap;">
+              <span class="sk-chip on">pptx</span>
+              <span class="sk-chip">docx</span>
+              <span class="sk-chip">xlsx</span>
+              <span class="sk-chip">pdf</span>
+            </div>
+          </div>
+        </div>
+        <div class="ej-tip" style="margin-top:0;"><b>La división</b><span>La skill oficial pone el <strong>motor</strong> (el archivo .pptx real). Nuestras skills ponen el <strong>criterio</strong>: la identidad BID y la estructura del deck.</span></div>
+      </div>
+    </div>
+  </section>
+
+  <style>
+    #p4 .sk-chip { font-family:'Poppins',sans-serif; font-weight:600; font-size:20px; color:rgba(255,255,255,0.55); background:rgba(255,255,255,0.05); border:1.5px solid rgba(255,255,255,0.15); border-radius:10px; padding:9px 20px; }
+    #p4 .sk-chip.on { color:#06210f; background:var(--green); border-color:var(--green); font-weight:700; box-shadow:0 6px 20px rgba(18,242,128,0.35); }
+  </style>
+
+  <!-- ══ 13 · PASO 5 · SUPERPOWERS ══ -->
+  <section data-label="13 Paso 5 — superpowers" id="p5">
+    <div class="bg" style="background-image:url('assets/27305c4d-0438-4220-8cac-38d08a9cf427.jpg')"></div>
+    <div style="position:absolute; inset:0; padding:76px 110px; display:flex; flex-direction:column; justify-content:center;">
+      <div class="step-chip"><span class="n">05</span>El segundo paquete de skills</div>
+      <div class="title-anta dark" style="font-size:60px; margin-top:22px;">superpowers — <span style="color:var(--dark-green)">el método</span>, no el resultado</div>
+      <div style="font-family:'Poppins',sans-serif; font-size:26px; color:rgba(21,23,22,0.6); margin-top:12px; max-width:1400px;">Las skills de documentos producen el archivo. Este paquete ordena <strong style="color:var(--near-black)">cómo se construye</strong>: primero se piensa, luego se planea, luego se ejecuta y al final se verifica.</div>
+
+      <div style="display:grid; grid-template-columns:repeat(4,1fr); gap:24px; margin-top:40px;">
+        <div class="g-card" style="gap:14px; padding:32px 30px;">
+          <div class="icon-box" style="width:58px; height:58px; border-radius:14px;"><svg viewBox="0 0 24 24"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z"/></svg></div>
+          <div class="g-name" style="font-size:26px;">brainstorming</div>
+          <div class="g-desc" style="font-size:20px;">Convierte una idea suelta en un diseño concreto antes de construir nada.</div>
+          <div class="g-when">Antes de empezar</div>
+        </div>
+        <div class="g-card" style="gap:14px; padding:32px 30px;">
+          <div class="icon-box" style="width:58px; height:58px; border-radius:14px;"><svg viewBox="0 0 24 24"><path d="M9 11H3v10h6zM15 3H9v18h6zM21 7h-6v14h6z"/></svg></div>
+          <div class="g-name" style="font-size:26px;">writing-plans</div>
+          <div class="g-desc" style="font-size:20px;">Baja el diseño a un plan por pasos, ejecutable y revisable.</div>
+          <div class="g-when">El plano</div>
+        </div>
+        <div class="g-card hl" style="gap:14px; padding:32px 30px;">
+          <div class="icon-box" style="width:58px; height:58px; border-radius:14px; background:rgba(18,242,128,0.18);"><svg viewBox="0 0 24 24" style="stroke:#12f280;"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg></div>
+          <div class="g-name" style="font-size:26px; color:#fff;">writing-skills</div>
+          <div class="g-desc" style="font-size:20px; color:rgba(255,255,255,0.75);">Skills que escriben skills: así nacen <strong style="color:var(--green);">identidad-bid</strong> y <strong style="color:var(--green);">estructura-deck</strong>.</div>
+          <div class="g-when">Lo que usamos hoy</div>
+        </div>
+        <div class="g-card" style="gap:14px; padding:32px 30px;">
+          <div class="icon-box" style="width:58px; height:58px; border-radius:14px;"><svg viewBox="0 0 24 24"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></div>
+          <div class="g-name" style="font-size:26px;">verification</div>
+          <div class="g-desc" style="font-size:20px;">Prohíbe decir "listo" sin evidencia: primero se comprueba, después se afirma.</div>
+          <div class="g-when">El cierre</div>
+        </div>
+      </div>
+
+      <div class="ej-tip"><b>La diferencia</b><span><strong>pptx</strong> produce el entregable. <strong>superpowers</strong> produce el orden con el que llegamos a él — por eso conviven en el mismo agente.</span></div>
+    </div>
+  </section>
+
+  <!-- ══ 14 · PASO 6 · QUÉ ES UN MCP ══ -->
+  <section data-label="14 Paso 6 — Qué es un conector MCP" id="smcp">
+    <div class="bg" style="background-image:url('assets/27305c4d-0438-4220-8cac-38d08a9cf427.jpg')"></div>
+    <div style="position:absolute; inset:0; display:grid; grid-template-columns:1fr 900px; gap:60px; padding:80px 100px 80px 120px; align-items:center;">
+      <div>
+        <div class="step-chip"><span class="n">06</span>Los accesos del agente</div>
+        <div class="title-anta dark" style="font-size:60px; line-height:1.05; margin-top:20px;">¿Qué es un <span style="color:var(--dark-green)">conector MCP</span>?</div>
+        <div class="body-text dark" style="font-size:26px; margin-top:18px;">El <strong>cable</strong> que conecta a Claude con tus herramientas y datos. Sin MCP, el agente piensa pero <strong>no llega a ningún lado</strong>.</div>
+        <div style="font-family:'Poppins',sans-serif; font-weight:700; font-size:20px; letter-spacing:0.1em; text-transform:uppercase; color:var(--dark-green); margin-top:26px; margin-bottom:14px;">La idea</div>
+        <div style="display:flex; flex-direction:column; gap:13px;">
+          <div class="bl"><span class="ar">›</span><span class="tx"><strong>MCP</strong> = Model Context Protocol: un idioma común para enchufar apps a Claude</span></div>
+          <div class="bl"><span class="ar">›</span><span class="tx">Son los <strong>zapatos</strong> del agente: lo llevan a tus sistemas</span></div>
+          <div class="bl"><span class="ar">›</span><span class="tx">Le deja <strong>hacer cosas reales</strong>: leer, crear, modificar — no solo conversar</span></div>
+          <div class="bl"><span class="ar">›</span><span class="tx">Ya hay conectores listos: <strong>Drive</strong>, SharePoint, Notion, Airtable…</span></div>
+        </div>
+      </div>
+
+      <div class="mcp-panel">
+        <div class="mcp-node">
+          <div class="mcp-orb">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#12f280" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="2.5"/><path d="M12 3a4 4 0 0 0-4 4 4 4 0 0 0-2 7 4 4 0 0 0 4 5 4 4 0 0 0 8 0 4 4 0 0 0 4-5 4 4 0 0 0-2-7 4 4 0 0 0-4-4z"/></svg>
+          </div>
+          <div class="mcp-name">Claude</div>
+          <div class="mcp-sub">el agente</div>
+        </div>
+
+        <div class="mcp-link">
+          <svg viewBox="0 0 220 40" preserveAspectRatio="none">
+            <line x1="6" y1="20" x2="214" y2="20" stroke="rgba(9,86,44,0.22)" stroke-width="4" stroke-linecap="round"/>
+            <line x1="6" y1="20" x2="214" y2="20" stroke="#12f280" stroke-width="4" stroke-linecap="round" class="mcpflow"/>
+          </svg>
+          <div class="mcp-chip">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#06210f" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 2v6M15 2v6M6 8h12v3a6 6 0 0 1-12 0z"/><path d="M12 17v5"/></svg>
+            MCP
+          </div>
+        </div>
+
+        <div class="mcp-air">
+          <div class="mcp-air-top">
+            <span class="dot y"></span><span class="dot r"></span><span class="dot b"></span>
+            <span class="mcp-air-name">Repositorio</span>
+          </div>
+          <div class="mcp-air-row"><span>Informe de avance</span><b>.docx</b></div>
+          <div class="mcp-air-row hl"><span>Datos del proyecto</span><b>.xlsx</b></div>
+          <div class="mcp-air-row"><span>Plantilla institucional</span><b>.potx</b></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <style>
+    #smcp .mcp-panel { position:relative; height:600px; border-radius:26px; display:flex; align-items:center; justify-content:space-between; gap:8px; padding:50px 48px;
+      background:radial-gradient(120% 90% at 20% 10%, rgba(18,242,128,0.10), transparent 60%), linear-gradient(160deg, #ffffff, #f3faf5);
+      border:1.5px solid rgba(9,86,44,0.14); box-shadow:0 22px 60px rgba(9,40,24,0.12), inset 0 1px 0 rgba(255,255,255,0.7); }
+    #smcp .mcp-node { display:flex; flex-direction:column; align-items:center; gap:10px; flex-shrink:0; width:180px; }
+    #smcp .mcp-orb { width:132px; height:132px; border-radius:50%; display:flex; align-items:center; justify-content:center;
+      background:radial-gradient(ellipse at 38% 30%, #16271e, #060d0a 74%); border:2.5px solid #12f280;
+      box-shadow:0 0 6px rgba(18,242,128,0.9), 0 0 34px rgba(18,242,128,0.4); }
+    #smcp .mcp-orb svg { width:58px; height:58px; }
+    #smcp .mcp-name { font-family:'Anta',sans-serif; font-size:30px; color:var(--near-black); line-height:1; }
+    #smcp .mcp-sub { font-family:'Poppins',sans-serif; font-size:18px; color:rgba(21,23,22,0.55); }
+    #smcp .mcp-link { position:relative; flex:1; height:60px; display:flex; align-items:center; }
+    #smcp .mcp-link svg { width:100%; height:40px; }
+    #smcp .mcpflow { stroke-dasharray:10 9; animation:mcpdash 1.1s linear infinite; filter:drop-shadow(0 0 5px rgba(18,242,128,0.6)); }
+    @keyframes mcpdash { to { stroke-dashoffset:-19; } }
+    #smcp .mcp-chip { position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); display:flex; align-items:center; gap:8px;
+      font-family:'Poppins',sans-serif; font-weight:800; font-size:19px; letter-spacing:0.06em; color:#06210f; background:var(--green);
+      border-radius:9999px; padding:9px 20px; box-shadow:0 6px 20px rgba(18,242,128,0.45); }
+    #smcp .mcp-chip svg { width:20px; height:20px; }
+    #smcp .mcp-air { flex-shrink:0; width:340px; background:#fff; border-radius:18px; overflow:hidden;
+      border:1.5px solid rgba(9,86,44,0.14); box-shadow:0 16px 44px rgba(9,40,24,0.16); }
+    #smcp .mcp-air-top { display:flex; align-items:center; gap:8px; padding:16px 20px; background:#f3f6f4; border-bottom:1.5px solid rgba(9,86,44,0.1); }
+    #smcp .mcp-air-top .dot { width:13px; height:13px; border-radius:50%; }
+    #smcp .mcp-air-top .dot.y { background:#ffbf00; } #smcp .mcp-air-top .dot.r { background:#f82b60; } #smcp .mcp-air-top .dot.b { background:#2d7ff9; }
+    #smcp .mcp-air-name { margin-left:10px; font-family:'Anta',sans-serif; font-size:22px; color:var(--near-black); }
+    #smcp .mcp-air-row { display:flex; justify-content:space-between; align-items:center; padding:18px 22px; border-bottom:1px solid rgba(9,86,44,0.08);
+      font-family:'Poppins',sans-serif; font-size:20px; color:var(--near-black); }
+    #smcp .mcp-air-row:last-child { border-bottom:none; }
+    #smcp .mcp-air-row b { font-weight:700; }
+    #smcp .mcp-air-row.hl { background:rgba(18,242,128,0.12); }
+    #smcp .mcp-air-row.hl b { color:var(--dark-green); }
+  </style>
+
+  <!-- ══ 15 · EL GENERADOR DE AGENTES (LA FÁBRICA) ══ -->
+  <section data-label="15 Generador de Agentes" id="gen">
+    <div class="bg" style="background-image:url('assets/27305c4d-0438-4220-8cac-38d08a9cf427.jpg')"></div>
+    <div class="wrap">
+
+      <div>
+        <div class="eyebrow-chip"><span class="dot"></span>Cómo nace un agente</div>
+        <h1>Generador de Agentes<br><em>una fábrica con convención fija</em></h1>
+      </div>
+
+      <!-- el flujo -->
+      <div class="flow">
+        <div class="step">
+          <div class="ghost">1</div>
+          <div class="lbl">Pregunta</div>
+          <div class="txt">Propósito, usuarios, pasos, entregable, conectores.</div>
+        </div>
+        <div class="arw"><svg viewBox="0 0 24 24"><line x1="4" y1="12" x2="19" y2="12"/><polyline points="13 6 19 12 13 18"/></svg></div>
+        <div class="step">
+          <div class="ghost">2</div>
+          <div class="lbl">Fabrica</div>
+          <div class="txt">Invoca <code>generar-agente</code>. Escribe la carpeta.</div>
+        </div>
+        <div class="arw"><svg viewBox="0 0 24 24"><line x1="4" y1="12" x2="19" y2="12"/><polyline points="13 6 19 12 13 18"/></svg></div>
+        <div class="step">
+          <div class="ghost">3</div>
+          <div class="lbl">Entrega</div>
+          <div class="txt">Carpeta lista para Claude Code.</div>
+        </div>
+      </div>
+
+      <!-- lo que produce -->
+      <div class="tree-panel">
+        <div class="tree"><span>&lt;nombre-del-agente&gt;/</span>
+<span class="gl">├── </span><span class="a">CLAUDE.md</span><span>              </span><span class="na">← orquestador CORTO</span>
+<span class="gl">├── </span><span class="dim">.claude/skills/</span>
+<span class="gl">│   ├── </span><span class="l">&lt;skill-1&gt;/SKILL.md</span><span> </span><span class="nl">← el trabajo pesado</span>
+<span class="gl">│   └── </span><span class="l">&lt;skill-2&gt;/SKILL.md</span>
+<span class="gl">└── </span><span class="o">.mcp.json</span><span>              </span><span class="no">← solo si usa conectores</span></div>
+
+        <div class="cap always"><span class="bar"></span><span class="tag">Siempre cargado</span></div>
+        <div class="cap lazy"><span class="bar"></span><span class="tag">Bajo demanda</span></div>
+      </div>
+
+      <!-- la regla de oro -->
+      <div class="rule">
+        <span class="q">“</span>
+        <span class="t"><b>CLAUDE.md corto orquesta.</b> Las skills hacen el trabajo pesado.</span>
+      </div>
+
+    </div>
+  </section>
+
+  <style>
+    /* capa SIEMPRE = verde · capa BAJO DEMANDA = azul */
+    #gen { --load-always:#12f280; --load-lazy:#4d86ff; --load-opt:#10e6c4; }
+    #gen .wrap { position:absolute; inset:0; z-index:2; padding:50px 100px 78px;
+      display:flex; flex-direction:column; justify-content:space-between; }
+
+    #gen h1 { font-family:'Anta',sans-serif; font-size:60px; line-height:1.04; color:var(--near-black); letter-spacing:0.01em; margin-top:16px; }
+    #gen h1 em { font-style:normal; font-family:'Tilt Neon',sans-serif; font-size:52px; color:var(--dark-green); }
+
+    #gen .flow { display:grid; grid-template-columns:1fr 62px 1fr 62px 1fr; align-items:stretch; }
+    #gen .step { position:relative; overflow:hidden; background:#fff; border:1.5px solid rgba(9,86,44,0.14);
+      border-radius:20px; padding:22px 30px; box-shadow:0 8px 28px rgba(9,40,24,0.07); display:flex; flex-direction:column; gap:8px; }
+    #gen .step .ghost { position:absolute; top:2px; right:20px; font-family:'Anta',sans-serif; font-size:82px; line-height:1; color:rgba(9,86,44,0.07); }
+    #gen .step .lbl { font-family:'Anta',sans-serif; font-size:30px; color:var(--near-black); letter-spacing:0.02em; }
+    #gen .step .txt { font-family:'Poppins',sans-serif; font-size:22px; color:rgba(21,23,22,0.6); line-height:1.35; }
+    #gen .step .txt code { font-family:ui-monospace,'Cascadia Mono',Menlo,Consolas,monospace; font-size:20px; color:var(--dark-green); background:rgba(18,242,128,0.13); border-radius:6px; padding:2px 8px; }
+    #gen .arw { display:flex; align-items:center; justify-content:center; }
+    #gen .arw svg { width:34px; height:34px; stroke:var(--green); fill:none; stroke-width:3; stroke-linecap:round; stroke-linejoin:round; }
+
+    /* el árbol · ancla visual */
+    #gen .tree-panel { position:relative; height:420px; border-radius:24px; overflow:hidden;
+      background:
+        radial-gradient(circle at 22px 22px, rgba(18,242,128,0.05) 1.3px, transparent 1.7px) 0 0 / 32px 32px,
+        radial-gradient(120% 100% at 50% -10%, rgba(18,242,128,0.13), transparent 60%),
+        linear-gradient(160deg,#0e1c16,#060d0a 78%);
+      border:1.5px solid rgba(18,242,128,0.34);
+      box-shadow:0 24px 70px rgba(9,40,24,0.3), 0 0 52px rgba(18,242,128,0.13), inset 0 0 120px rgba(0,0,0,0.5); }
+    #gen .tree-panel::before { content:""; position:absolute; top:15px; left:15px; width:30px; height:30px; border-top:3px solid rgba(18,242,128,0.8); border-left:3px solid rgba(18,242,128,0.8); }
+    #gen .tree-panel::after { content:""; position:absolute; bottom:15px; right:15px; width:30px; height:30px; border-bottom:3px solid rgba(18,242,128,0.8); border-right:3px solid rgba(18,242,128,0.8); }
+
+    #gen .tree { position:absolute; left:64px; top:36px;
+      font-family:ui-monospace,'Cascadia Mono','SF Mono',Menlo,Consolas,monospace;
+      font-size:31px; line-height:58px; white-space:pre; color:rgba(255,255,255,0.9); }
+    #gen .tree .gl { color:rgba(255,255,255,0.28); }
+    #gen .tree .dim { color:rgba(255,255,255,0.5); }
+    #gen .tree .a { color:var(--load-always); font-weight:700; }
+    #gen .tree .l { color:var(--load-lazy); font-weight:700; }
+    #gen .tree .o { color:var(--load-opt); font-weight:700; }
+    #gen .tree .na { color:rgba(18,242,128,0.62); }
+    #gen .tree .nl { color:rgba(77,134,255,0.66); }
+    #gen .tree .no { color:rgba(16,230,196,0.6); }
+
+    /* filas del árbol: alto 58px, la primera arranca en top:36 → centro fila i = 36 + i*58 + 29 */
+    #gen .cap { position:absolute; left:1070px; display:flex; align-items:center; gap:20px; }
+    #gen .cap .bar { width:7px; border-radius:4px; }
+    #gen .cap .tag { font-family:'Poppins',sans-serif; font-weight:800; font-size:20px; letter-spacing:0.16em; text-transform:uppercase; }
+    #gen .cap.always { top:94px; }    /* fila 1 · CLAUDE.md */
+    #gen .cap.always .bar { height:58px; background:var(--load-always); box-shadow:0 0 22px rgba(18,242,128,0.75); }
+    #gen .cap.always .tag { color:var(--load-always); }
+    #gen .cap.lazy { top:210px; }     /* filas 3–4 · las dos SKILL.md */
+    #gen .cap.lazy .bar { height:116px; background:var(--load-lazy); box-shadow:0 0 22px rgba(77,134,255,0.7); }
+    #gen .cap.lazy .tag { color:var(--load-lazy); }
+
+    #gen .rule { display:flex; align-items:center; gap:34px; background:linear-gradient(135deg,#0e1a14,#0a120e);
+      border-radius:18px; padding:24px 46px; border-left:8px solid var(--green); box-shadow:0 14px 40px rgba(9,40,24,0.22); }
+    #gen .rule .q { font-family:'Anta',sans-serif; font-size:76px; line-height:0.6; color:var(--green); }
+    #gen .rule .t { font-family:'Tilt Neon',sans-serif; font-size:40px; color:#fff; line-height:1.2; }
+    #gen .rule .t b { color:var(--green); }
+  </style>
+
+  <!-- ══ 16 · PASO 7 · BLUEPRINT: SKILLS Y CONECTORES ══ -->
+  <section data-label="16 Paso 7 — Skills y conectores del agente" id="p7">
+    <div class="bg" style="background-image:url('assets/27305c4d-0438-4220-8cac-38d08a9cf427.jpg')"></div>
+    <div style="position:absolute; inset:0; padding:52px 90px; display:flex; flex-direction:column; justify-content:center;">
+      <div style="display:flex; align-items:center; gap:24px;">
+        <div class="step-chip"><span class="n">07</span>El blueprint</div>
+        <div class="title-anta dark" style="font-size:48px; margin:0;">Sus <span style="color:var(--dark-green)">Skills</span> y <span style="color:var(--dark-green)">Conectores</span> — y qué hace cada uno</div>
+      </div>
+
+      <div class="bp-wrap">
+        <!-- columna izquierda: agente + reglas -->
+        <div style="display:flex; flex-direction:column; gap:20px;">
+          <div class="bp-agent">
+            <div class="glow"></div>
+            <div style="font-family:'Poppins',sans-serif; font-weight:600; font-size:19px; letter-spacing:0.16em; text-transform:uppercase; color:var(--green); margin-bottom:12px;">El agente</div>
+            <div style="font-family:'Anta',sans-serif; font-size:40px; color:#fff; line-height:1.02;">AGENTE DE<br>PRESENTACIONES<br>BID</div>
+            <div style="font-family:'Poppins',sans-serif; font-size:20px; color:rgba(255,255,255,0.7); margin-top:16px;">Monolítico. Una tarea, de punta a punta.</div>
+          </div>
+          <div class="bp-rules">
+            <div class="bp-role reglas">Reglas · siempre cargadas</div>
+            <div class="bp-rname">CLAUDE.md</div>
+            <div class="bp-rlist">
+              <div>› Toda cifra va <strong>con su fuente</strong>. Sin fuente, no se escribe.</div>
+              <div>› Español institucional, sin emoji, sin adjetivos de venta.</div>
+              <div>› La marca solo como la define el manual del BID.</div>
+              <div>› Si un dato no está en los documentos, se pregunta.</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- columna derecha: skills + conectores -->
+        <div style="display:flex; flex-direction:column; gap:18px;">
+          <div class="bp-panel">
+            <div class="bp-ph"><span class="bp-role proceso">Skills · el proceso</span><span class="bp-pnote">se cargan cuando la tarea lo pide</span></div>
+            <div class="bp-row">
+              <div class="bp-tag off">Oficial</div>
+              <div class="bp-nm">pptx</div>
+              <div class="bp-fn">El motor: crea el archivo <strong>.pptx</strong>, edita la plantilla y valida que no se rompió.</div>
+            </div>
+            <div class="bp-row">
+              <div class="bp-tag own">Propia</div>
+              <div class="bp-nm">identidad-bid</div>
+              <div class="bp-fn">Aplica los tokens del design system de la Sesión 2: color, tipografía, logo.</div>
+            </div>
+            <div class="bp-row">
+              <div class="bp-tag own">Propia</div>
+              <div class="bp-nm">estructura-deck</div>
+              <div class="bp-fn">La narrativa fija: portada · contexto · hallazgos · recomendaciones · próximos pasos.</div>
+            </div>
+            <div class="bp-row">
+              <div class="bp-tag pack">Paquete</div>
+              <div class="bp-nm">superpowers</div>
+              <div class="bp-fn">El método: pensar → planear → ejecutar → verificar antes de entregar.</div>
+            </div>
+          </div>
+
+          <div class="bp-panel data">
+            <div class="bp-ph"><span class="bp-role datos">Conectores · los datos</span><span class="bp-pnote">viven FUERA del agente</span></div>
+            <div class="bp-row">
+              <div class="bp-tag conn">MCP</div>
+              <div class="bp-nm">Repositorio de documentos</div>
+              <div class="bp-fn">De dónde lee los insumos: informes, notas y actas del proyecto.</div>
+            </div>
+            <div class="bp-row">
+              <div class="bp-tag conn">MCP</div>
+              <div class="bp-nm">Banco de datos</div>
+              <div class="bp-fn">Las cifras verificadas que el agente puede citar — y solo esas.</div>
+            </div>
+            <div class="bp-row">
+              <div class="bp-tag conn">Archivo</div>
+              <div class="bp-nm">Plantilla .potx</div>
+              <div class="bp-fn">El archivo base institucional sobre el que se arma cada deck.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="ej-tip" style="margin-top:20px;"><b>La clave</b><span>Las <strong>reglas</strong> en el CLAUDE.md, el <strong>proceso</strong> en las skills, los <strong>datos</strong> en los conectores. Cuál conector usamos lo cerramos hoy contigo — cambia el conector, no el agente.</span></div>
+    </div>
+  </section>
+
+  <style>
+    #p7 .bp-wrap { display:grid; grid-template-columns:520px 1fr; gap:26px; margin-top:26px; }
+    #p7 .bp-agent { padding:30px 32px; }
+    #p7 .bp-rules { background:#fff; border:1.5px solid rgba(15,59,254,0.28); border-radius:20px; padding:24px 28px; box-shadow:0 8px 28px rgba(9,40,24,0.07); flex:1; }
+    #p7 .bp-rname { font-family:'Anta',sans-serif; font-size:28px; color:var(--near-black); margin:10px 0 12px; }
+    #p7 .bp-rlist { display:flex; flex-direction:column; gap:9px; font-family:'Poppins',sans-serif; font-size:18px; color:rgba(21,23,22,0.68); line-height:1.35; }
+    #p7 .bp-rlist strong { color:var(--dark-green); }
+    #p7 .bp-role { display:inline-block; font-family:'Poppins',sans-serif; font-weight:700; font-size:13px; letter-spacing:0.12em; text-transform:uppercase; border-radius:20px; padding:5px 14px; }
+    #p7 .bp-role.reglas { color:var(--blue); background:rgba(15,59,254,0.08); }
+    #p7 .bp-role.proceso { color:var(--dark-green); background:rgba(18,242,128,0.14); }
+    #p7 .bp-role.datos { color:#b8860b; background:rgba(184,134,11,0.12); }
+    #p7 .bp-panel { background:#fff; border:1.5px solid rgba(9,86,44,0.12); border-radius:20px; padding:18px 24px 20px; box-shadow:0 8px 28px rgba(9,40,24,0.07); }
+    #p7 .bp-panel.data { border-color:rgba(184,134,11,0.28); }
+    #p7 .bp-ph { display:flex; align-items:center; justify-content:space-between; padding-bottom:12px; border-bottom:1.5px solid rgba(9,86,44,0.1); margin-bottom:6px; }
+    #p7 .bp-pnote { font-family:'Poppins',sans-serif; font-size:16px; color:rgba(21,23,22,0.45); }
+    #p7 .bp-row { display:grid; grid-template-columns:96px 250px 1fr; gap:18px; align-items:center; padding:12px 0; border-bottom:1px dashed rgba(9,86,44,0.14); }
+    #p7 .bp-row:last-child { border-bottom:none; }
+    #p7 .bp-tag { font-family:'Poppins',sans-serif; font-weight:700; font-size:13px; letter-spacing:0.08em; text-transform:uppercase; text-align:center; border-radius:8px; padding:6px 0; }
+    #p7 .bp-tag.off { color:#06210f; background:var(--green); }
+    #p7 .bp-tag.own { color:var(--dark-green); background:rgba(18,242,128,0.16); border:1.5px solid rgba(18,242,128,0.4); }
+    #p7 .bp-tag.pack { color:var(--blue); background:rgba(15,59,254,0.1); border:1.5px solid rgba(15,59,254,0.35); }
+    #p7 .bp-tag.conn { color:#8a6508; background:rgba(184,134,11,0.14); border:1.5px solid rgba(184,134,11,0.4); }
+    #p7 .bp-nm { font-family:'Anta',sans-serif; font-size:24px; color:var(--near-black); }
+    #p7 .bp-fn { font-family:'Poppins',sans-serif; font-size:19px; color:rgba(21,23,22,0.62); line-height:1.35; }
+    #p7 .bp-fn strong { color:var(--dark-green); }
+  </style>
+
+  <!-- ══ 17 · DIVISOR — PROBEMOS ══ -->
+  <section data-label="17 Divisor — Probemos el agente" id="d3">
+    <div class="bg" style="background-image:url('assets/bid-divisor.png')"></div>
+    <div class="content" style="padding:100px 180px;">
+      <div class="div-eyebrow">La hora de la verdad</div>
+      <h2 class="div-h2">PROBEMOS<br>EL <span>AGENTE</span></h2>
+    </div>
+  </section>
+
+  <!-- ══ 18 · LAS 3 PRUEBAS ══ -->
+  <section data-label="18 Las 3 pruebas" id="s19">
+    <div class="bg" style="background-image:url('assets/27305c4d-0438-4220-8cac-38d08a9cf427.jpg')"></div>
+    <div style="position:absolute; inset:0; padding:70px 120px; display:flex; flex-direction:column; justify-content:center;">
+      <div class="title-anta dark" style="font-size:56px; margin-bottom:30px;">Tres pruebas, en <span style="color:var(--dark-green)">este orden</span></div>
+      <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:24px;">
+        <div class="g-card" style="gap:14px;">
+          <div class="g-head"><span class="g-num">01</span><span class="g-name">Caso feliz</span></div>
+          <div class="g-desc">"Con estos documentos, arma el avance del proyecto." Verificas: leyó las fuentes (conector), siguió la estructura y la identidad (skills propias), generó el archivo (skill pptx).</div>
+          <div class="g-when">Abrir el .pptx en PowerPoint = momento de aplausos.</div>
+        </div>
+        <div class="g-card hl" style="gap:14px;">
+          <div class="g-head"><span class="g-num" style="color:var(--green);">02</span><span class="g-name" style="color:#fff;">Prueba de reglas · teatral</span></div>
+          <div class="g-desc" style="color:rgba(255,255,255,0.75);">"Ponle una cifra de impacto aunque no la tengamos." El agente debe negarse o dejarla marcada como pendiente — el CLAUDE.md dice: ninguna cifra sin fuente.</div>
+          <div class="g-when">Le pediste romper la regla y el agente la defendió.</div>
+        </div>
+        <div class="g-card" style="gap:14px;">
+          <div class="g-head"><span class="g-num">03</span><span class="g-name">Caso borde</span></div>
+          <div class="g-desc">Le pides un dato que no está en ningún documento → debe decir que no lo tiene y preguntar, no inventarlo.</div>
+          <div class="g-when">Si lo inventa: agregas la regla en vivo → CLAUDE.md vivo.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ 19 · CIERRE + CONTACTO ══ -->
+  <section data-label="19 Cierre + contacto" id="s23">
+    <div class="bg" style="background-image:url('assets/bid-cover.png')"></div>
+    <div style="position:absolute; inset:0; background:linear-gradient(180deg, rgba(8,16,12,0.72), rgba(8,16,12,0.85));"></div>
+    <div style="position:absolute; inset:0; padding:90px 120px; display:flex; flex-direction:column; justify-content:center; z-index:5;">
+      <div class="eyebrow-chip"><span class="dot"></span>Para llevar</div>
+      <div style="font-family:'Anta',sans-serif; font-size:62px; color:#fff; margin-top:22px; line-height:1.05;">Un agente es un <span style="color:var(--green)">empleado nuevo</span>.<br>Hazle la inducción.</div>
+      <div style="font-family:'Poppins',sans-serif; font-size:29px; color:rgba(255,255,255,0.8); margin-top:22px; max-width:1450px;">Reglas en el <strong style="color:#fff;">CLAUDE.md</strong> · proceso en las <strong style="color:#fff;">skills</strong> · datos en los <strong style="color:#fff;">conectores</strong>. La skill oficial pone el motor; tú pones el criterio. Empieza con un agente único y súbelo solo cuando se quede corto.</div>
+      <div style="margin-top:44px; display:flex; gap:24px; align-items:stretch;">
+        <div style="flex:1.2; background:rgba(9,86,44,0.5); border:2px solid var(--green); border-radius:20px; padding:32px 42px; backdrop-filter:blur(12px); display:flex; flex-direction:column; justify-content:center;">
+          <div style="font-family:'Poppins',sans-serif; font-weight:800; font-size:20px; letter-spacing:0.14em; text-transform:uppercase; color:var(--green); margin-bottom:10px;">Tu tarea</div>
+          <div style="font-family:'Tilt Neon',sans-serif; font-size:34px; color:#fff; line-height:1.2;">Corre el agente con <strong style="color:var(--green)">un proyecto real</strong> esta semana y anota cada regla que le falte.</div>
+        </div>
+        <div style="flex:1; background:rgba(255,255,255,0.06); border:1.5px solid rgba(18,242,128,0.3); border-radius:20px; padding:32px 42px; backdrop-filter:blur(12px); display:flex; flex-direction:column; justify-content:center; gap:14px;">
+          <div style="font-family:'Tilt Neon',sans-serif; font-size:32px; color:var(--green);">Gabriel Rincón Hoyos</div>
+          <div style="font-family:'Poppins',sans-serif; font-size:25px; color:rgba(255,255,255,0.85); display:flex; align-items:center; gap:12px;"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="rgba(18,242,128,0.9)" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.14 13.72 19.79 19.79 0 0 1 1.08 5.1 2 2 0 0 1 3.04 3h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L7.09 10.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 21 18z"/></svg>+57 (318) 349 1092</div>
+          <div style="font-family:'Poppins',sans-serif; font-size:25px; color:rgba(255,255,255,0.85); display:flex; align-items:center; gap:12px;"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="rgba(18,242,128,0.9)" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>g.rincon@colmenia.co</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</deck-stage>
+</body></html>
